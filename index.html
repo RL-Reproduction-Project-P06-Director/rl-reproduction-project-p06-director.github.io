@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAISSEZ-FAIRE · A reproducibility study of Director</title>
+  <style>
+    :root { --blue: #0028a5; --band: #e8eefa; color: #191919; font: 100%/1.45 system-ui, sans-serif; }
+    body { max-width: 74rem; margin: auto; padding: 1.5rem clamp(1rem,4vw,3rem) 3rem; }
+    a, h1, h3 { color: var(--blue); }
+    a { text-underline-offset: .18em; }
+    .findings { background: var(--band); padding: 1rem; margin: 1.2rem 0 1rem; }
+    .findings h2 { margin-bottom: .7rem; font-size: 1.22rem; }
+    .findings strong { display: block; color: var(--blue); margin-bottom: .15rem; }
+    header .citation { font-size: .96rem; max-width: none; }
+    h1 { font-size: clamp(2rem,5vw,3.5rem); line-height: 1.1; margin: 0 0 .25em; letter-spacing: -.035em; }
+    header p { max-width: 83ch; margin: 0; font-size: 1.08rem; }
+    section { margin-top: 2.5rem; }
+    .heading { background: var(--blue); color: white; padding: .35rem 1rem; }
+    h2 { margin: 0 auto 0 0; font-size: 1.4rem; }
+    .task { margin: .85rem 0 1.1rem; }
+    .row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.6rem; }
+    .more { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 1.25rem; }
+    figure { margin: 0; display: flex; flex-direction: column; }
+    h3 { font-size: 1.22rem; margin: 0; }
+    .more h3 { font-size: 1.04rem; }
+    figcaption { flex: 1; font-size: .94rem; color: #454545; }
+    .more figcaption { font-size: .88rem; }
+    .minor { margin: 1.35rem 0 .8rem; padding: .32rem .65rem; background: var(--band); font-size: .96rem; }
+    video { width: 100%; height: auto; display: block; background: white; }
+    .reel { width: min(400px, 100%); margin: 2rem auto 0; text-align: center; }
+    .instagram-media { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+    footer { border-top: 1px solid #bcc6de; margin-top: 2rem; padding-top: 1rem; font-size: .94rem; }
+    @media (max-width: 62rem) {
+      .more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 46rem) {
+      .row { grid-template-columns: 1fr; gap: 1rem; }
+      .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>LAISSEZ-FAIRE</h1>
+  <p class="citation">A reproducibility study of Director, introduced in
+    <cite><a href="https://proceedings.neurips.cc/paper_files/paper/2022/hash/a766f56d2da42cae20b5652970ec04ef-Abstract-Conference.html">Deep Hierarchical Planning from Pixels</a></cite>
+    by Danijar Hafner, Kuang-Huei Lee, Ian Fischer and Pieter Abbeel (NeurIPS 2022).</p>
+  <div class="findings">
+    <h2>How much the worker relies on the manager’s goals depends on the task</h2>
+    <div class="row">
+      <div><strong>Walker</strong>
+        With random goals, Walker retained about 93% of its usual return.</div>
+      <div><strong>Pin Pad</strong>
+        Holding the first goal preserved nearly all the return in two of three training runs and almost none in the third.</div>
+      <div><strong>DMLab</strong>
+        Every replacement reduced return. With random goals, the agent retained only about 15% of its usual return.</div>
+    </div>
+  </div>
+  <p>We tested trained agents by changing the goal their worker received. Each clip shows one example, with the agent’s view on the left and the decoded goal on the right.</p>
+</header>
+<main>
+  <section id="walker" aria-labelledby="walker-title">
+    <h2 class="heading" id="walker-title">Walker</h2>
+    <p class="task">Walker earns a reward between 0 and 1 at each step for walking forward and staying upright. Watch how the reward changes when the walker stumbles.</p>
+    <div class="row">
+      <figure>
+        <figcaption><h3>Control</h3>Use the manager’s current goal.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Walker, Control" poster="walker/control.png" src="walker/control.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Hold</h3>Keep the first goal throughout.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Walker, Hold" poster="walker/hold.png" src="walker/hold.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Random</h3>Sample a new skill every eight steps.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Walker, Random" poster="walker/random.png" src="walker/random.mp4"></video>
+      </figure>
+    </div>
+    <h3 class="minor">Other comparisons</h3>
+    <div class="row more">
+      <figure>
+        <figcaption><h3>Lag 1</h3>Use the previous goal.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Walker, Lag 1" poster="walker/lag1.png" src="walker/lag1.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Lag 2</h3>Use the goal from two intervals ago.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Walker, Lag 2" poster="walker/lag2.png" src="walker/lag2.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Shuffle</h3>Replay control goals in random order.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Walker, Shuffle" poster="walker/shuffle.png" src="walker/shuffle.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Constant</h3>Use the mean goal from training.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Walker, Constant" poster="walker/constant.png" src="walker/constant.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Identity</h3>Pass the original goal through the replacement code.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Walker, Identity" poster="walker/identity.png" src="walker/identity.mp4"></video>
+      </figure>
+    </div>
+  </section>
+  <section id="pinpad" aria-labelledby="pinpad-title">
+    <h2 class="heading" id="pinpad-title">Pin Pad</h2>
+    <p class="task">Touch red, green and blue in order. The black square is the agent, and each completed sequence earns 10 points.</p>
+    <div class="row">
+      <figure>
+        <figcaption><h3>Control</h3>Use the manager’s current goal.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Pin Pad, Control" poster="pinpad/control.png" src="pinpad/control.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Hold</h3>Keep the first goal throughout.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Pin Pad, Hold" poster="pinpad/hold.png" src="pinpad/hold.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Random</h3>Sample a new skill every eight steps.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Pin Pad, Random" poster="pinpad/random.png" src="pinpad/random.mp4"></video>
+      </figure>
+    </div>
+    <h3 class="minor">Other comparisons</h3>
+    <div class="row more">
+      <figure>
+        <figcaption><h3>Lag 1</h3>Use the previous goal.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Pin Pad, Lag 1" poster="pinpad/lag1.png" src="pinpad/lag1.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Lag 2</h3>Use the goal from two intervals ago.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Pin Pad, Lag 2" poster="pinpad/lag2.png" src="pinpad/lag2.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Shuffle</h3>Replay control goals in random order.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Pin Pad, Shuffle" poster="pinpad/shuffle.png" src="pinpad/shuffle.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Constant</h3>Use the mean goal from training.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Pin Pad, Constant" poster="pinpad/constant.png" src="pinpad/constant.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Identity</h3>Pass the original goal through the replacement code.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="Pin Pad, Identity" poster="pinpad/identity.png" src="pinpad/identity.mp4"></video>
+      </figure>
+    </div>
+  </section>
+  <section id="dmlab" aria-labelledby="dmlab-title">
+    <h2 class="heading" id="dmlab-title">DMLab</h2>
+    <p class="task">Find the goal in the maze. Each collection earns 10 points and moves the agent to a new starting position. Clips end after three collections or 1,350 steps.</p>
+    <div class="row">
+      <figure>
+        <figcaption><h3>Control</h3>Use the manager’s current goal.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="DMLab, Control" poster="dmlab/control.png" src="dmlab/control.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Hold</h3>Keep the first goal throughout.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="DMLab, Hold" poster="dmlab/hold.png" src="dmlab/hold.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Random</h3>Sample a new skill every eight steps.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="DMLab, Random" poster="dmlab/random.png" src="dmlab/random.mp4"></video>
+      </figure>
+    </div>
+    <h3 class="minor">Other comparisons</h3>
+    <div class="row more">
+      <figure>
+        <figcaption><h3>Lag 1</h3>Use the previous goal.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="DMLab, Lag 1" poster="dmlab/lag1.png" src="dmlab/lag1.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Lag 2</h3>Use the goal from two intervals ago.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="DMLab, Lag 2" poster="dmlab/lag2.png" src="dmlab/lag2.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Shuffle</h3>Replay control goals in random order.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="DMLab, Shuffle" poster="dmlab/shuffle.png" src="dmlab/shuffle.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Constant</h3>Use the mean goal from training.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="DMLab, Constant" poster="dmlab/constant.png" src="dmlab/constant.mp4"></video>
+      </figure>
+      <figure>
+        <figcaption><h3>Identity</h3>Pass the original goal through the replacement code.</figcaption>
+        <video autoplay muted loop playsinline width="272" height="176"
+          aria-label="DMLab, Identity" poster="dmlab/identity.png" src="dmlab/identity.mp4"></video>
+      </figure>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="reel">
+    <p><strong>Enable Sound</strong></p>
+    <blockquote class="instagram-media"
+                data-instgrm-permalink="https://www.instagram.com/reel/Cy-zxOCLR2I/"
+                data-instgrm-version="14">
+      <a href="https://www.instagram.com/reel/Cy-zxOCLR2I/">Watch the reel on Instagram ↗</a>
+    </blockquote>
+  </div>
+</footer>
+<script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
